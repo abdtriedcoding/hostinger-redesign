@@ -3,123 +3,152 @@
 import { useState, type ReactNode } from "react";
 import DashboardMock from "./DashboardMock";
 
-export function AllInOne() {
+function LegendMark({ children }: { children: ReactNode }) {
   return (
-    <section aria-labelledby="allinone-heading" className="py-16 sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <h2 id="allinone-heading" className="border-b-4 border-[#673de6] pb-2 text-3xl font-extrabold text-[#1d1d2b] sm:text-4xl">
-            All-in-one web hosting
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            We prepared the best plan to start — adjust as you grow. Our custom-built
-            algorithm suggests upgrades based on real usage, not sales pressure.
-          </p>
-          <ul className="mt-5 space-y-2.5 font-medium text-slate-700">
-            {["Free domain + SSL to launch today", "One-click WordPress installer", "Daily backups, restore in a click"].map((item) => (
-              <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-emerald-600">✓</span>{item}</li>
-            ))}
-          </ul>
-          <a href="#pricing" className="mt-7 inline-block rounded-xl bg-[#e93d82] px-6 py-3.5 font-bold text-white hover:bg-[#d12f70]">
-            Get started
-          </a>
-        </div>
-        <DashboardMock compact />
-      </div>
-    </section>
+    <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center border-2 border-ink bg-sheet">
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#243fd6" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+        {children}
+      </svg>
+    </span>
   );
 }
 
-const FEATURES = [
-  ["PHP speed boost", "LiteSpeed caching keeps pages fast under load — no plugin wrangling required."],
-  ["Auto script installer", "Install WordPress and 400+ apps with one click, then keep them patched automatically."],
-  ["E-commerce optimization", "Checkout-ready hosting tuned for WooCommerce stores and growing catalogs."],
-  ["Automated backups", "Daily snapshots you can restore yourself, without opening a support ticket."],
-  ["24/7/365 tech support", "Real hosting experts on live chat around the clock, holidays included."],
-  ["99.9% uptime guarantee", "Backed by a service credit if we miss — your store stays open for business."],
-] as const;
+const FEATURES: Array<{ title: string; body: string; note: string; mark: ReactNode }> = [
+  {
+    title: "PHP speed boost",
+    body: "LiteSpeed caching keeps pages fast when traffic spikes, without a plugin scavenger hunt.",
+    note: "median load 0.42s",
+    mark: <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#ffc531" stroke="#16211d" />,
+  },
+  {
+    title: "One-click installs",
+    body: "WordPress and 400+ scripts installed from the panel, then kept patched automatically.",
+    note: "live in about 5 minutes",
+    mark: <><path d="M12 3v10" /><path d="M7 9l5 5 5-5" /><path d="M4 17v3h16v-3" /></>,
+  },
+  {
+    title: "Backups you can restore yourself",
+    body: "Daily snapshots on Business plans. One click to roll back, no ticket required.",
+    note: "up to 30 days of history",
+    mark: <><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 3v5h-5" /></>,
+  },
+  {
+    title: "Support at odd hours",
+    body: "Hosting experts on live chat around the clock. The 2am launch-day spike counts as office hours.",
+    note: "24/7/365",
+    mark: <><path d="M4 12a8 8 0 0 1 16 0" /><rect x="3" y="12" width="4" height="6" /><rect x="17" y="12" width="4" height="6" /></>,
+  },
+  {
+    title: "Room to grow into a VPS",
+    body: "Start on shared hosting and scale up without moving your site to a new provider.",
+    note: "no migration when you outgrow shared",
+    mark: <><path d="M4 20 10 10l4 6 6-12" /><path d="M3 21h18" /></>,
+  },
+  {
+    title: "An uptime promise with teeth",
+    body: "99.9% uptime, backed by a service credit if we miss. Your shop stays open for business.",
+    note: "99.9% guaranteed",
+    mark: <><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></>,
+  },
+];
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-heading" className="bg-[#1d1d2b] py-16 text-white sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="features-heading" className="text-center text-3xl font-extrabold sm:text-4xl">Our services include</h2>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(([title, body]) => (
-            <article key={title} className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-              <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-lg bg-[#673de6] text-lg font-black">✓</span>
-              <h3 className="mt-4 text-lg font-bold">{title}</h3>
-              <p className="mt-2 leading-relaxed text-slate-300">{body}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ControlPanel() {
-  return (
-    <section id="panel" aria-labelledby="panel-heading" className="bg-[#1d1d2b] pb-16 sm:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 sm:p-10">
-          <h2 id="panel-heading" className="text-3xl font-extrabold text-white">
-            User-friendly control panel
+    <section id="features" aria-labelledby="features-heading" className="border-y-2 border-ink bg-mist py-16 sm:py-20">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
+        <div>
+          <h2 id="features-heading" className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            Reading the legend
           </h2>
-          <p className="mt-3 max-w-2xl text-slate-300">
-            hPanel stays out of your way for everyday tasks and gets out of the way entirely for experts.
+          <p className="mt-4 max-w-sm leading-relaxed text-ink-soft">
+            Every map needs a legend. These are the marks that show up on every plan —
+            the symbols mean the same thing wherever you&apos;re standing.
           </p>
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            {[
-              ["Ease of use", "Built for people launching their first site — DNS, email and files without the manual."],
-              ["Powerful", "SSH, Git deployment and cron for developers who want the full toolbox."],
-              ["WordPress optimized", "Better SEO, retention and conversions with our custom WP stack and LiteSpeed cache."],
-            ].map(([title, body]) => (
-              <article key={title} className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-                <h3 className="text-lg font-bold text-white">{title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-300">{body}</p>
-              </article>
-            ))}
-          </div>
+          <a href="#panel" className="mt-6 inline-block rounded-sm border-2 border-ink bg-sheet px-5 py-3 font-bold hover:bg-signal">
+            Inspect the control panel
+          </a>
         </div>
+        <ul className="divide-y-2 divide-ink border-y-2 border-ink bg-sheet">
+          {FEATURES.map((f) => (
+            <li key={f.title} className="flex gap-4 px-5 py-5 sm:items-center">
+              <LegendMark>{f.mark}</LegendMark>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-xl font-bold">{f.title}</h3>
+                <p className="mt-1 leading-relaxed text-ink-soft">{f.body}</p>
+              </div>
+              <p className="hidden shrink-0 font-mono text-xs text-ink-soft md:block">{f.note}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-const ROWS: Array<{ title: string; body: string; stat: string; statLabel: string }> = [
-  { title: "Easy to set up", body: "Getting your website live is as simple as a click of a button. Everything you need — provided in a clear way.", stat: "5 min", statLabel: "from signup to live site" },
-  { title: "Lightning-fast web", body: "Global data centers, NVMe storage and CDN caching in front of every plan, not just the expensive ones.", stat: "2M+", statLabel: "customers hosted worldwide" },
-  { title: "WordPress made easy", body: "Automatic 1-click installation. The backend is powered by LiteSpeed caching and advanced optimization so sites stay fast, reliable and secure.", stat: "1-click", statLabel: "WordPress installation" },
-  { title: "24/7 support", body: "Our team of experts will solve technical issues to get your website up and running — anytime, day or night.", stat: "24/7", statLabel: "live chat, 365 days a year" },
-  { title: "From micro to large-scale", body: "Start on shared hosting and scale to VPS without migrating your site to a new provider.", stat: "∞", statLabel: "room to grow when you are" },
+const INCLUDED = ["Free SSL", "LiteSpeed cache plugin", "One-click WordPress installation", "DDoS protection", "Usage monitoring and statistics", "SSH access"];
+
+export function Panel() {
+  return (
+    <section id="panel" aria-labelledby="panel-heading" className="bg-paper py-16 sm:py-20">
+      <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.45fr] lg:px-8">
+        <div>
+          <h2 id="panel-heading" className="font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            The caretaker&apos;s office
+          </h2>
+          <p className="mt-4 leading-relaxed text-ink-soft">
+            hPanel is where the everyday work happens: files, domains, mail, backups.
+            Built to be obvious for a first site, and to get out of the way for experts —
+            SSH, Git deployment and cron included.
+          </p>
+          <h3 className="mt-7 font-display text-lg font-bold">Fitted as standard</h3>
+          <ul className="mt-3 space-y-2 font-medium">
+            {INCLUDED.map((item) => (
+              <li key={item} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="grid h-6 w-6 place-items-center border-2 border-ink bg-signal text-xs font-black">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a href="#pricing" className="mt-8 inline-block rounded-sm bg-ink px-6 py-3.5 font-bold text-paper shadow-[5px_5px_0_#243fd6] hover:bg-cobalt hover:text-white">
+            Start now
+          </a>
+        </div>
+        <DashboardMock />
+      </div>
+    </section>
+  );
+}
+
+const STOPS = [
+  { stat: "5 min", title: "Easy to set up", body: "From signup to a live page in about the time it takes to make tea. Everything is labelled where it lives." },
+  { stat: "0.42s", title: "Lightning-fast web", body: "Global data centres, NVMe storage and CDN caching in front of every plan, not just the expensive one." },
+  { stat: "1-click", title: "WordPress, made easy", body: "Automatic installation with LiteSpeed caching and optimisation doing the quiet work behind it." },
+  { stat: "24/7", title: "Support at odd hours", body: "Experts on live chat who can actually fix things, at 2pm or 2am, holidays included." },
+  { stat: "∞", title: "From micro to large-scale", body: "Shared today, VPS when you need it. Same address, bigger plot, no moving vans." },
 ];
 
-export function FeatureRows() {
+export function Journey() {
   return (
-    <section aria-label="Highlights" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
-        {ROWS.map((row, i) => (
-          <div key={row.title} className={`grid items-center gap-8 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-            <div>
-              <h2 className="text-3xl font-extrabold text-[#1d1d2b]">
-                <span className="border-b-4 border-[#e93d82] pb-1">{row.title}</span>
-              </h2>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">{row.body}</p>
-              <a href="#pricing" className="mt-6 inline-block font-bold text-[#673de6] underline-offset-4 hover:underline">
-                Learn more about plans →
-              </a>
-            </div>
-            <div className="rounded-2xl bg-gradient-to-br from-[#673de6] to-[#e93d82] p-8 text-center text-white shadow-xl shadow-violet-200">
-              <p className="text-5xl font-black">{row.stat}</p>
-              <p className="mt-2 font-medium text-violet-100">{row.statLabel}</p>
-              <p className="mt-4 text-sm text-violet-100/80">
-                Formerly an autoplaying video block (Vedio{i + 1}.js) — its files now 404, so the
-                point is made with a stat card that always renders.
-              </p>
-            </div>
-          </div>
-        ))}
+    <section aria-labelledby="journey-heading" className="border-y-2 border-ink bg-sheet py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="journey-heading" className="max-w-2xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          The route from signup to scale
+        </h2>
+        <p className="mt-3 max-w-xl text-ink-soft">
+          Five stops, in the order you&apos;ll meet them. The 2022 original told this story with five
+          autoplaying videos; all five files now 404, so the route is drawn instead.
+        </p>
+        <ol className="relative mt-12 grid gap-10 md:grid-cols-5 md:gap-6">
+          <span aria-hidden="true" className="absolute left-0 right-0 top-[7px] hidden border-t-[3px] border-dashed border-ink/50 md:block" />
+          {STOPS.map((stop) => (
+            <li key={stop.title} className="relative pl-10 md:pl-0 md:pt-8">
+              <span aria-hidden="true" className="absolute left-0 top-0 h-4 w-4 rounded-full border-[3px] border-ink bg-signal md:top-0" />
+              <p className="font-display text-4xl font-extrabold text-cobalt">{stop.stat}</p>
+              <h3 className="mt-2 font-display text-xl font-bold leading-snug">{stop.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{stop.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -148,64 +177,82 @@ export function Testimonials() {
   const current = TESTIMONIALS[index];
   const go = (delta: number) => setIndex((i) => (i + delta + TESTIMONIALS.length) % TESTIMONIALS.length);
   return (
-    <section aria-labelledby="testimonials-heading" className="bg-[#f2effe] py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <h2 id="testimonials-heading" className="text-3xl font-extrabold text-[#1d1d2b] sm:text-4xl">
-          Loved by site owners
-        </h2>
-        <div aria-live="polite" className="mt-8 min-h-44">
-          <p aria-hidden="true" className="text-xl text-amber-500">★★★★★</p>
-          <blockquote className="mt-4">
-            <p className="text-xl font-medium leading-relaxed text-[#1d1d2b] sm:text-2xl">“{current.quote}”</p>
+    <section id="testimonials-heading" aria-labelledby="testimonials-title" className="border-b-2 border-ink bg-wash py-16 sm:py-20">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <h2 id="testimonials-title" className="font-display text-4xl font-extrabold tracking-tight">Reports from the plots</h2>
+        <div aria-live="polite" className="mt-8 border-l-8 border-cobalt bg-sheet px-6 py-7 sm:px-9">
+          <p aria-hidden="true" className="font-display text-lg text-cobalt">★★★★★</p>
+          <blockquote>
+            <p className="mt-3 font-display text-2xl font-medium leading-snug sm:text-[28px]">“{current.quote}”</p>
             <footer className="mt-5">
-              <p className="font-extrabold text-[#be185d]">{current.name}</p>
-              <p className="text-sm text-slate-500">{current.role}</p>
+              <p className="font-bold">{current.name}</p>
+              <p className="text-sm text-ink-soft">{current.role}</p>
             </footer>
           </blockquote>
         </div>
-        <div className="mt-6 flex items-center justify-center gap-4">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className="h-11 w-11 rounded-full border-2 border-[#673de6] font-black text-[#673de6] hover:bg-[#673de6] hover:text-white">
-            ‹
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className="rounded-sm border-2 border-ink bg-sheet px-4 py-2.5 font-bold hover:bg-signal">
+            Previous
           </button>
-          <span className="text-sm font-semibold text-slate-500" aria-label={`Testimonial ${index + 1} of ${TESTIMONIALS.length}`}>
+          <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className="rounded-sm border-2 border-ink bg-sheet px-4 py-2.5 font-bold hover:bg-signal">
+            Next
+          </button>
+          <span className="font-mono text-sm text-ink-soft" aria-label={`Testimonial ${index + 1} of ${TESTIMONIALS.length}`}>
             {index + 1} / {TESTIMONIALS.length}
           </span>
-          <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className="h-11 w-11 rounded-full border-2 border-[#673de6] font-black text-[#673de6] hover:bg-[#673de6] hover:text-white">
-            ›
-          </button>
-        </div>
-        <div className="mt-4 flex justify-center gap-2">
-          {TESTIMONIALS.map((t, i) => (
-            <button
-              key={t.name}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Show testimonial from ${t.name}`}
-              aria-current={i === index ? "true" : undefined}
-              className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-[#673de6]" : "w-2.5 bg-violet-300 hover:bg-violet-400"}`}
-            />
-          ))}
+          <span className="ml-auto flex gap-2">
+            {TESTIMONIALS.map((t, i) => (
+              <button
+                key={t.name}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Show testimonial from ${t.name}`}
+                aria-current={i === index ? "true" : undefined}
+                className={`h-4 w-4 border-2 border-ink ${i === index ? "bg-cobalt" : "bg-sheet hover:bg-signal"}`}
+              />
+            ))}
+          </span>
         </div>
       </div>
     </section>
   );
 }
 
+function GuaranteeStamp() {
+  return (
+    <svg viewBox="0 0 200 200" className="stamp h-44 w-44 shrink-0 sm:h-52 sm:w-52" role="img" aria-label="Stamp reading 30 days money-back guarantee">
+      <defs>
+        <path id="stamp-circle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" />
+      </defs>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="#243fd6" strokeWidth="4" />
+      <circle cx="100" cy="100" r="56" fill="none" stroke="#243fd6" strokeWidth="2.5" strokeDasharray="6 5" />
+      <text fill="#243fd6" fontSize="17.5" fontWeight="700" fontFamily="var(--font-plex-mono), monospace" letterSpacing="2">
+        <textPath href="#stamp-circle">30-DAY MONEY-BACK GUARANTEE • HOSTINGER •</textPath>
+      </text>
+      <text x="100" y="94" textAnchor="middle" fill="#16211d" fontSize="30" fontWeight="800" fontFamily="var(--font-display), sans-serif">30 days</text>
+      <text x="100" y="122" textAnchor="middle" fill="#16211d" fontSize="15" fontFamily="var(--font-plex-mono), monospace">no questions</text>
+    </svg>
+  );
+}
+
 export function Guarantee() {
   return (
-    <section id="guarantee" aria-labelledby="guarantee-heading" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <div aria-hidden="true" className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-[#673de6] text-3xl text-white">🛡</div>
-        <h2 id="guarantee-heading" className="mt-6 text-3xl font-extrabold text-[#1d1d2b] sm:text-4xl">
-          <span className="border-b-4 border-[#e93d82] pb-1">30 days</span> money-back guarantee
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
-          We&apos;ll refund your payment if you&apos;re not 100% satisfied. No hassle, no risk —
-          formerly the misspelled <code>Guranty.js</code>, now a section with a working anchor link.
-        </p>
-        <a href="#pricing" className="mt-8 inline-block rounded-lg bg-[#673de6] px-6 py-3.5 font-bold text-white hover:bg-[#4b1fc4]">
-          Get instant access
-        </a>
+    <section id="guarantee" aria-labelledby="guarantee-heading" className="bg-paper py-16 sm:py-20">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 sm:px-6 md:flex-row md:gap-14">
+        <GuaranteeStamp />
+        <div>
+          <h2 id="guarantee-heading" className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+            30 days money-back guarantee
+          </h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+            We&apos;ll refund your payment if you&apos;re not 100% satisfied with Hostinger.
+            No hassle, no risk. (The original called this section “Guranty.js” — the stamp
+            has been re-inked.)
+          </p>
+          <a href="#pricing" className="mt-7 inline-block rounded-sm bg-ink px-6 py-3.5 font-bold text-paper shadow-[5px_5px_0_#243fd6] hover:bg-cobalt hover:text-white">
+            Get instant access
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -214,21 +261,21 @@ export function Guarantee() {
 const FAQS = [
   ["Is this the real Hostinger?", "No. This is a concept redesign built for a codefest-style exercise and then rebuilt as a modern demo. It is not affiliated with Hostinger, takes no payments, and registers no domains."],
   ["Can I really search domain availability?", "The search runs against a deterministic demo checker on the server (/api/domain) and labels its source honestly as demo-seed. Wire a registrar API key server-side to make it live."],
-  ["What happened to the videos?", "All five original videos were hot-linked from assets.hostinger.com and now return 404. They are replaced by stat cards that always render, with no autoplay and no bandwidth surprise."],
+  ["What happened to the videos?", "All five original videos were hot-linked from assets.hostinger.com and now return 404. They are replaced by the route of stops above — nothing autoplays, nothing is missing."],
   ["Does my pricing choice stick?", "Yes — monthly vs yearly, recent domain searches and the checkout choice persist in localStorage on this device. Nothing leaves your browser."],
 ] as const;
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section aria-labelledby="faq-heading" className="pb-20">
+    <section aria-labelledby="faq-heading" className="border-t-2 border-ink bg-sheet py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <h2 id="faq-heading" className="text-center text-3xl font-extrabold text-[#1d1d2b]">Frequently asked questions</h2>
-        <div className="mt-8 space-y-3">
+        <h2 id="faq-heading" className="font-display text-4xl font-extrabold tracking-tight">Small print, read aloud</h2>
+        <div className="mt-8 border-2 border-ink">
           {FAQS.map(([question, answer], i) => {
             const isOpen = open === i;
             return (
-              <div key={question} className="overflow-hidden rounded-xl border border-slate-200">
+              <div key={question} className={i > 0 ? "border-t-2 border-ink" : ""}>
                 <h3>
                   <button
                     type="button"
@@ -236,14 +283,16 @@ export function Faq() {
                     aria-controls={`faq-panel-${i}`}
                     id={`faq-button-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 bg-white px-5 py-4 text-left font-bold text-[#1d1d2b] hover:bg-violet-50"
+                    className="flex w-full items-center justify-between gap-4 bg-sheet px-5 py-4 text-left font-display text-lg font-bold hover:bg-paper"
                   >
                     {question}
-                    <span aria-hidden="true" className="text-[#673de6]">{isOpen ? "−" : "+"}</span>
+                    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center border-2 border-ink bg-signal font-black">
+                      {isOpen ? "−" : "+"}
+                    </span>
                   </button>
                 </h3>
                 {isOpen && (
-                  <p id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-button-${i}`} className="bg-violet-50/60 px-5 py-4 leading-relaxed text-slate-600">
+                  <p id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-button-${i}`} className="bg-paper px-5 py-4 leading-relaxed text-ink-soft">
                     {answer}
                   </p>
                 )}
@@ -251,32 +300,6 @@ export function Faq() {
             );
           })}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function IncludedList({ children }: { children?: ReactNode }) {
-  const items = ["Free SSL", "LiteSpeed cache plugin", "One-click WordPress installation", "DDoS protection", "Usage monitoring and statistics", "SSH access"];
-  return (
-    <section aria-labelledby="join-heading" className="bg-[#1d1d2b] py-16 text-white sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <h2 id="join-heading" className="text-3xl font-extrabold sm:text-4xl">Are you ready to join?</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {items.map((item) => (
-              <li key={item} className="flex items-center gap-2 font-medium">
-                <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-xs font-black">✓</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-          <a href="#pricing" className="mt-8 inline-block rounded-lg bg-[#e93d82] px-6 py-3.5 font-bold text-white hover:bg-[#d12f70]">
-            Start now
-          </a>
-          {children}
-        </div>
-        <DashboardMock />
       </div>
     </section>
   );

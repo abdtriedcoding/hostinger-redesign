@@ -1,23 +1,19 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import DomainSearch from "@/components/DomainSearch";
+import PlotHero from "@/components/PlotHero";
 import Pricing from "@/components/Pricing";
 import Footer from "@/components/Footer";
-import { AllInOne, ControlPanel, Faq, FeatureRows, Features, Guarantee, IncludedList, Testimonials } from "@/components/Sections";
+import { Faq, Features, Guarantee, Journey, Panel, Testimonials } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
       <Navbar />
       <main id="main">
-        <Hero />
-        <AllInOne />
-        <DomainSearch />
+        <PlotHero />
         <Pricing />
         <Features />
-        <ControlPanel />
-        <FeatureRows />
-        <IncludedList />
+        <Panel />
+        <Journey />
         <Testimonials />
         <Guarantee />
         <Faq />

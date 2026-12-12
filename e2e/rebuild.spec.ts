@@ -11,7 +11,7 @@ test("renders with zero console errors, one h1, and no dead links or broken imag
   await page.goto("/");
   await expect(page).toHaveTitle(/Hostinger redesign/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("website in motion");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Put your name on the map.");
 
   const audit = await page.evaluate(() => ({
     deadLinks: [...document.querySelectorAll("a")].filter((a) => !a.getAttribute("href")).length,
@@ -47,6 +47,7 @@ test("domain search returns labelled demo results and remembers recent searches"
   await expect(page.getByText("mybakery.com")).toBeVisible();
   await expect(page.getByText(/demo-seed/)).toBeVisible();
   await expect(page.getByText(/not a live registrar/i)).toBeVisible();
+  await expect(page.getByTestId("plot-pin-label")).toContainText(/mybakery/);
 
   await page.reload();
   await page.goto("/#domain");

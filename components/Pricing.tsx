@@ -15,7 +15,6 @@ function subscribeToBilling(onChange: () => void) {
     window.removeEventListener(EVENT, onChange);
   };
 }
-
 function billingSnapshot(): BillingPeriod {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === "monthly" ? "monthly" : "yearly";
@@ -23,8 +22,6 @@ function billingSnapshot(): BillingPeriod {
     return "yearly";
   }
 }
-
-/** Persisted billing period via useSyncExternalStore (SSR-safe, no effect setState). */
 function useBillingPeriod(): [BillingPeriod, (next: BillingPeriod) => void] {
   const period = useSyncExternalStore(subscribeToBilling, billingSnapshot, () => "yearly" as BillingPeriod);
   function changePeriod(next: BillingPeriod) {
@@ -34,110 +31,141 @@ function useBillingPeriod(): [BillingPeriod, (next: BillingPeriod) => void] {
   return [period, changePeriod];
 }
 
+const ROWS: Array<{ label: string; values: [boolean, boolean] }> = [
+  { label: "Websites", values: [true, true] },
+  { label: "Free domain, first year", values: [true, true] },
+  { label: "Free SSL certificate", values: [true, true] },
+  { label: "Backups", values: [true, true] },
+  { label: "LiteSpeed caching", values: [false, true] },
+  { label: "Automated scaling suggestions", values: [false, true] },
+  { label: "Priority support", values: [false, true] },
+];
+const ROW_DETAIL: Record<string, [string, string]> = {
+  Websites: ["1 website", "Unlimited websites"],
+  Backups: ["Weekly", "Daily"],
+  "Free domain, first year": ["Included", "Included"],
+  "Free SSL certificate": ["Included", "Included"],
+  "LiteSpeed caching": ["Standard cache", "Full acceleration"],
+  "Automated scaling suggestions": ["—", "Included"],
+  "Priority support": ["Standard support", "Priority queue"],
+};
+
 export default function Pricing() {
   const [period, changePeriod] = useBillingPeriod();
   const [selected, setSelected] = useState<Plan | null>(null);
 
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="bg-gradient-to-b from-white to-[#f2effe] py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 id="pricing-heading" className="text-3xl font-extrabold text-[#1d1d2b] sm:text-4xl">
-            Best web hosting plans
-          </h2>
-          <p className="mt-3 text-slate-600">
-            Simple pricing that actually toggles — unlike the 2022 original, where the switch was decorative.
-          </p>
-        </div>
-
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <span className={`font-semibold ${period === "monthly" ? "text-[#1d1d2b]" : "text-slate-400"}`}>Monthly</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={period === "yearly"}
-            aria-label="Bill yearly instead of monthly"
-            onClick={() => changePeriod(period === "yearly" ? "monthly" : "yearly")}
-            className={`relative h-7 w-13 shrink-0 rounded-full transition-colors ${period === "yearly" ? "bg-[#673de6]" : "bg-slate-300"}`}
-            style={{ width: 52 }}
-          >
-            <span
-              aria-hidden="true"
-              className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${period === "yearly" ? "left-6" : "left-0.5"}`}
-            />
-          </button>
-          <span className={`font-semibold ${period === "yearly" ? "text-[#1d1d2b]" : "text-slate-400"}`}>
-            Yearly <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">save up to 47%</span>
-          </span>
-        </div>
-        <p className="mt-2 text-center text-sm text-slate-500" aria-live="polite">
-          Showing <strong>{period}</strong> prices{period === "yearly" ? " — per month, billed for 12 months" : " — per month, cancel anytime"}.
-          Your choice is remembered on this device.
-        </p>
-
-        <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
-          {PLANS.map((plan) => (
-            <article
-              key={plan.id}
-              aria-labelledby={`plan-${plan.id}`}
-              className={`relative rounded-2xl border-2 p-6 sm:p-8 ${plan.highlighted ? "border-[#673de6] bg-white shadow-2xl shadow-violet-200/70" : "border-slate-200 bg-white"}`}
-            >
-              {plan.highlighted && (
-                <span className="absolute -top-3.5 left-6 rounded-full bg-[#e93d82] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                  Most popular
-                </span>
-              )}
-              <h3 id={`plan-${plan.id}`} className="text-xl font-extrabold text-[#1d1d2b]">{plan.name}</h3>
-              <p className="mt-1 text-sm text-slate-500">{plan.tagline}</p>
-              <p className="mt-5 flex items-end gap-1">
-                <span aria-hidden="true" className="text-xl font-bold">₹</span>
-                <span className="text-6xl font-extrabold tracking-tight" data-testid={`price-${plan.id}`}>
-                  {priceFor(plan, period)}
-                </span>
-                <span className="pb-1.5 text-slate-500">/ month</span>
-              </p>
-              <p className="text-sm text-slate-400">
-                {period === "yearly"
-                  ? `${formatINR(priceFor(plan, period) * 12)} billed today for the first year`
-                  : `${formatINR(priceFor(plan, period))} billed today`}
-              </p>
+    <section id="pricing" aria-labelledby="pricing-heading" className="bg-paper py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 id="pricing-heading" className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+              The registry ledger
+            </h2>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              Two entries, written plainly. Flip the switch and the figures change —
+              in the 2022 original the switch was wired to nothing.
+            </p>
+          </div>
+          <div>
+            <div className="flex items-center gap-3">
+              <span className={`font-semibold ${period === "monthly" ? "text-ink" : "text-ink-soft/70"}`}>Monthly</span>
               <button
                 type="button"
-                onClick={() => setSelected(plan)}
-                className={`mt-6 w-full rounded-full border-2 py-3 font-bold transition-colors ${plan.highlighted ? "border-transparent bg-gradient-to-r from-[#673de6] to-[#e93d82] text-white hover:opacity-90" : "border-[#673de6] text-[#4b1fc4] hover:bg-[#673de6] hover:text-white"}`}
-                aria-haspopup="dialog"
+                role="switch"
+                aria-checked={period === "yearly"}
+                aria-label="Bill yearly instead of monthly"
+                onClick={() => changePeriod(period === "yearly" ? "monthly" : "yearly")}
+                className="relative h-8 w-[60px] shrink-0 rounded-full border-2 border-ink bg-sheet"
               >
-                Start 14-day free trial
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-[3px] h-[22px] w-[22px] rounded-full border-2 border-ink transition-all ${period === "yearly" ? "left-[31px] bg-signal" : "left-[3px] bg-ink"}`}
+                />
               </button>
-              <ul className="mt-7 space-y-3">
-                {plan.features.map((feature) => (
-                  <li key={feature.label} className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className={feature.included ? "font-black text-emerald-600" : "font-black text-slate-300"}>
-                      {feature.included ? "✓" : "✕"}
-                    </span>
-                    {feature.included ? (
-                      <span className="font-medium text-slate-700">{feature.label}</span>
-                    ) : (
-                      <>
-                        <span className="text-slate-400 line-through">{feature.label}</span>
-                        <span className="sr-only">(not included in {plan.name})</span>
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+              <span className={`font-semibold ${period === "yearly" ? "text-ink" : "text-ink-soft/70"}`}>
+                Yearly <span className="font-mono text-xs font-semibold text-cobalt">save up to 47%</span>
+              </span>
+            </div>
+            <p className="mt-2 text-right text-sm text-ink-soft" aria-live="polite">
+              Showing <strong className="text-ink">{period}</strong> prices. Your choice is remembered on this device.
+            </p>
+          </div>
         </div>
+
+        <div className="mt-10 overflow-x-auto border-2 border-ink bg-sheet shadow-[10px_10px_0_#16211d]">
+          <table className="w-full min-w-[560px] border-collapse text-left">
+            <caption className="sr-only">Comparison of Personal and Business hosting plans</caption>
+            <thead>
+              <tr className="border-b-2 border-ink">
+                <th scope="col" className="px-5 py-5 align-bottom font-mono text-xs font-semibold text-ink-soft">
+                  Registry entry
+                </th>
+                {PLANS.map((plan) => (
+                  <th key={plan.id} scope="col" className={`relative px-5 py-5 align-top ${plan.highlighted ? "bg-signal/45" : ""}`}>
+                    {plan.highlighted && (
+                      <span className="absolute right-4 top-4 -rotate-6 rounded-sm border-2 border-dashed border-ink px-2 py-0.5 font-display text-[11px] font-bold uppercase">
+                        Most claimed
+                      </span>
+                    )}
+                    <span className="font-display text-2xl font-extrabold" id={`plan-${plan.id}`}>{plan.name}</span>
+                    <span className="mt-1 block text-sm font-normal text-ink-soft">{plan.tagline}</span>
+                    <span className="mt-4 flex items-end gap-1.5">
+                      <span aria-hidden="true" className="pb-2 font-mono text-lg">₹</span>
+                      <span className="font-display text-5xl font-extrabold leading-none" data-testid={`price-${plan.id}`}>
+                        {priceFor(plan, period)}
+                      </span>
+                      <span className="pb-1 font-mono text-sm text-ink-soft">/month</span>
+                    </span>
+                    <span className="mt-1 block font-mono text-xs text-ink-soft">
+                      {period === "yearly"
+                        ? `${formatINR(priceFor(plan, period) * 12)} billed today for year one`
+                        : `${formatINR(priceFor(plan, period))} billed today`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(plan)}
+                      aria-haspopup="dialog"
+                      className={`mt-5 w-full rounded-sm border-2 border-ink py-3 font-bold ${plan.highlighted ? "bg-ink text-signal hover:bg-cobalt hover:text-white" : "bg-sheet hover:bg-signal"}`}
+                    >
+                      Start 14-day free trial
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((row, i) => (
+                <tr key={row.label} className={i % 2 ? "bg-paper/70" : "bg-sheet"}>
+                  <th scope="row" className="px-5 py-3.5 font-semibold">{row.label}</th>
+                  {row.values.map((included, col) => (
+                    <td key={col} className={`px-5 py-3.5 ${col === 1 ? "bg-signal/25" : ""}`}>
+                      {included ? (
+                        <span className="flex items-center gap-2">
+                          <span aria-hidden="true" className="font-display font-black text-cobalt">✓</span>
+                          <span>{ROW_DETAIL[row.label][col]}</span>
+                        </span>
+                      ) : (
+                        <span className="text-ink-soft">
+                          <span aria-hidden="true">—</span>
+                          <span className="sr-only">Not included in {PLANS[col].name}: </span>
+                          {ROW_DETAIL[row.label][col]}
+                        </span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 font-mono text-xs text-ink-soft">
+          Entry terms: 30-day money-back guarantee · cancel anytime · prices in INR, taxes may apply at a real checkout.
+        </p>
       </div>
 
       {selected && (
-        <CheckoutDialog
-          plan={selected}
-          period={period}
-          onPeriodChange={changePeriod}
-          onClose={() => setSelected(null)}
-        />
+        <CheckoutDialog plan={selected} period={period} onPeriodChange={changePeriod} onClose={() => setSelected(null)} />
       )}
     </section>
   );
